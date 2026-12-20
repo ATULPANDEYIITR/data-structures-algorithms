@@ -20,7 +20,7 @@ class Day118FenwickTreeAndAdvancedRangeQueries {
     }
     public static void main(String[] args){
         Fenwick bit=new Fenwick(5);int[] a={3,2,4,1,5};for(int i=0;i<a.length;i++)bit.add(i+1,a[i]);
-        RangeFenwick range=new RangeFenwick(5);range.addRange(2,4,10);
+        RangeFenwick range=new RangeFenwick(5);int[] initial={3,2,4,1,5};for(int i=0;i<initial.length;i++)range.addRange(i+1,i+1,initial[i]);range.addRange(2,4,10);
         System.out.println("prefix through 3: "+bit.prefixSum(3));
         System.out.println("range sum [2,5]: "+bit.rangeSum(2,5));
         System.out.println("range add then sum [2,5]: "+range.rangeSum(2,5));

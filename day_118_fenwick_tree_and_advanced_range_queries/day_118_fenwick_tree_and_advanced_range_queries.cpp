@@ -23,7 +23,7 @@ public:
 };
 int main(){
     Fenwick bit(5);vector<int> a{3,2,4,1,5};for(int i=0;i<5;i++)bit.add(i+1,a[i]);
-    RangeFenwick range(5);range.addRange(2,4,10);
+    RangeFenwick range(5);vector<int> initial{3,2,4,1,5};for(int i=0;i<5;i++)range.addRange(i+1,i+1,initial[i]);range.addRange(2,4,10);
     cout<<"prefix through 3: "<<bit.prefixSum(3)<<'\n';
     cout<<"range sum [2,5]: "<<bit.rangeSum(2,5)<<'\n';
     cout<<"range add then sum [2,5]: "<<range.rangeSum(2,5)<<'\n';

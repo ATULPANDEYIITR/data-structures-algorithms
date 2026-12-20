@@ -22,7 +22,7 @@ function coordinateCompress(values){
   return {values:sorted,rank:new Map(sorted.map((value,i)=>[value,i+1]))};
 }
 const bit=new Fenwick(5);[3,2,4,1,5].forEach((v,i)=>bit.add(i+1,v));
-const range=new RangeFenwick(5);range.addRange(2,4,10);
+const range=new RangeFenwick(5);[3,2,4,1,5].forEach((v,i)=>range.addRange(i+1,i+1,v));range.addRange(2,4,10);
 console.log("prefix through 3:",bit.prefixSum(3));
 console.log("range sum [2,5]:",bit.rangeSum(2,5));
 console.log("range add then sum [2,5]:",range.rangeSum(2,5));

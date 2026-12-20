@@ -28,6 +28,15 @@ BEGIN
     RAISE NOTICE 'prefix sum through 3: %',pg_temp.fenwick_sum(bit,3);
     RAISE NOTICE 'point-update range sum [2,5]: %',pg_temp.fenwick_sum(bit,5)-pg_temp.fenwick_sum(bit,1);
 
+    -- Load the starting array into the two-BIT range-update representation.
+    FOR i IN 1..n LOOP
+        first_tree:=pg_temp.fenwick_add(first_tree,i,values_in[i],n);
+        second_tree:=pg_temp.fenwick_add(second_tree,i,values_in[i]*(i-1),n);
+        IF i+1<=n THEN
+            first_tree:=pg_temp.fenwick_add(first_tree,i+1,-values_in[i],n);
+            second_tree:=pg_temp.fenwick_add(second_tree,i+1,-values_in[i]*i,n);
+        END IF;
+    END LOOP;
     -- Add delta to [left_pos,right_pos] with difference BITs B1 and B2.
     first_tree:=pg_temp.fenwick_add(first_tree,left_pos,delta,n);
     second_tree:=pg_temp.fenwick_add(second_tree,left_pos,delta*(left_pos-1),n);
