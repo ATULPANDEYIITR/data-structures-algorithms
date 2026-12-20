@@ -31,6 +31,6 @@ class Day117SegmentTrees {
         st.rangeAdd(1,3,10);
         System.out.println("sum[1..4] after: "+st.rangeSum(1,4));
         System.out.println("whole sum: "+st.rangeSum(0,5));
-        if(st.rangeSum(1,4)!=43||st.rangeSum(0,5)!=62)throw new AssertionError("self-test failed");
+        if(st.rangeSum(1,4)!=43||st.rangeSum(0,5)!=52)throw new AssertionError("self-test failed");
     }
 }

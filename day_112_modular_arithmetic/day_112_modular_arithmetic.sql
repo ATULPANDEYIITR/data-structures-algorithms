@@ -1,22 +1,31 @@
 /*
  * Day 112: modular exponentiation, Fermat inverse, Euler phi, and nCr.
- * The Fermat inverse and factorial-free combination calculation require prime modulus p
- * and n < p. NUMERIC arithmetic prevents overflow in intermediate products.
+ * Fermat inverses require a prime modulus and a value not divisible by it.
+ * NUMERIC intermediates keep products exact in PostgreSQL.
  */
 BEGIN;
-DO $$
-DECLARE p NUMERIC:=1000000007; base_value NUMERIC:=5; exponent_value INTEGER:=117;
-        power_result NUMERIC:=1; inverse_three NUMERIC; phi_input INTEGER:=36;
-        phi_result INTEGER:=36; remaining INTEGER:=36; factor_value INTEGER:=2;
-        n INTEGER:=10; r INTEGER:=3; numerator NUMERIC:=1; denominator NUMERIC:=1;
-        i INTEGER;
+CREATE OR REPLACE FUNCTION pg_temp.mod_power(base_value NUMERIC,exponent_value BIGINT,modulus_value NUMERIC)
+RETURNS NUMERIC LANGUAGE plpgsql AS $$
+DECLARE result_value NUMERIC:=1;
 BEGIN
-    WHILE exponent_value>0 LOOP
-        IF exponent_value%2=1 THEN power_result:=MOD(power_result*base_value,p);END IF;
-        base_value:=MOD(base_value*base_value,p);exponent_value:=exponent_value/2;
-    END LOOP;
-    inverse_three:=power(3::NUMERIC,p-2)::NUMERIC;
-    -- Compute phi(n) by removing each distinct prime factor.
+  IF exponent_value<0 OR modulus_value<=0 THEN RAISE EXCEPTION 'invalid exponent or modulus'; END IF;
+  result_value:=MOD(result_value,modulus_value);
+  base_value:=MOD(base_value,modulus_value);
+  WHILE exponent_value>0 LOOP
+    IF exponent_value%2=1 THEN result_value:=MOD(result_value*base_value,modulus_value); END IF;
+    base_value:=MOD(base_value*base_value,modulus_value);
+    exponent_value:=exponent_value/2;
+  END LOOP;
+  RETURN result_value;
+END $$;
+DO $$
+DECLARE p NUMERIC:=1000000007; power_result NUMERIC;
+        inverse_three NUMERIC; phi_result INTEGER:=36; remaining INTEGER:=36;
+        factor_value INTEGER:=2; n INTEGER:=10; r INTEGER:=3;
+        numerator NUMERIC:=1; denominator NUMERIC:=1; i INTEGER;
+BEGIN
+    power_result:=pg_temp.mod_power(5,117,p);
+    inverse_three:=pg_temp.mod_power(3,(p-2)::BIGINT,p);
     WHILE factor_value*factor_value<=remaining LOOP
         IF remaining%factor_value=0 THEN
             WHILE remaining%factor_value=0 LOOP remaining:=remaining/factor_value;END LOOP;
@@ -30,10 +39,9 @@ BEGIN
         numerator:=MOD(numerator*(n-r+i),p);
         denominator:=MOD(denominator*i,p);
     END LOOP;
-    -- Inverse of denominator by Fermat's theorem.
-    denominator:=power(denominator,p-2);
+    denominator:=pg_temp.mod_power(denominator,(p-2)::BIGINT,p);
     RAISE NOTICE '5^117 mod p: %',power_result;
-    RAISE NOTICE 'inverse of 3 mod p: %',MOD(inverse_three,p);
+    RAISE NOTICE 'inverse of 3 mod p: %',inverse_three;
     RAISE NOTICE 'phi(36): %',phi_result;
     RAISE NOTICE 'C(10,3) mod p: %',MOD(numerator*denominator,p);
 END $$;

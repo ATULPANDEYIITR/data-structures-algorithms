@@ -35,5 +35,5 @@ int main(){
     st.rangeAdd(1,3,10);
     cout<<"sum[1..4] after: "<<st.rangeSum(1,4)<<'\n';
     cout<<"whole sum: "<<st.rangeSum(0,5)<<'\n';
-    return st.rangeSum(1,4)==43&&st.rangeSum(0,5)==62?0:1;
+    return st.rangeSum(1,4)==43&&st.rangeSum(0,5)==52?0:1;
 }

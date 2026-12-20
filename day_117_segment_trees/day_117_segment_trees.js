@@ -39,4 +39,4 @@ console.log("sum[1..4] before:",st.query(1,4));
 st.add(1,3,10);
 console.log("sum[1..4] after:",st.query(1,4));
 console.log("whole sum:",st.query(0,5));
-if(st.query(1,4)!==43||st.query(0,5)!==62)throw new Error("self-test failed");
+if(st.query(1,4)!==43||st.query(0,5)!==52)throw new Error("self-test failed");

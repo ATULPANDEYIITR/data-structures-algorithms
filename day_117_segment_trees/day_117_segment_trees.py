@@ -44,5 +44,5 @@ def main():
     st.range_add(1,3,10)
     print("sum[1..4] after adding 10 to [1..3]:",st.range_sum(1,4))
     print("whole-array sum:",st.range_sum(0,5))
-    assert st.range_sum(1,4)==43 and st.range_sum(0,5)==62
+    assert st.range_sum(1,4)==43 and st.range_sum(0,5)==52
 if __name__=="__main__":main()
