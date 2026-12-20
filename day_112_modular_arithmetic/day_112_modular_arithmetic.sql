@@ -4,6 +4,7 @@
  * NUMERIC intermediates keep products exact in PostgreSQL.
  */
 BEGIN;
+CREATE TEMP TABLE modular_session_marker(id INTEGER) ON COMMIT DROP;
 CREATE OR REPLACE FUNCTION pg_temp.mod_power(base_value NUMERIC,exponent_value BIGINT,modulus_value NUMERIC)
 RETURNS NUMERIC LANGUAGE plpgsql AS $$
 DECLARE result_value NUMERIC:=1;

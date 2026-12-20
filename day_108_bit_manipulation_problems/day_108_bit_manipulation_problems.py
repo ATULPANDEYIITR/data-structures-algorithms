@@ -12,12 +12,14 @@ def count_set_bits(value: int) -> int:
 
 def single_number(values: Iterable[int]) -> int:
     """One value occurs once; every other value occurs twice."""
+    values = list(values)
     answer = 0
     for value in values: answer ^= value
     return answer
 
 def two_single_numbers(values: Iterable[int]) -> tuple[int, int]:
     """Two distinct values occur once; every other value occurs twice."""
+    values = list(values)
     answer = 0
     for value in values: answer ^= value
     if answer == 0: raise ValueError("two different unique values are required")

@@ -5,14 +5,40 @@ function lowerBound(a,target){
   while(left<right){const mid=Math.floor((left+right)/2);if(a[mid]<target)left=mid+1;else right=mid;}
   return left;
 }
+class MinHeap {
+  constructor(){this.items=[];}
+  push(item){
+    let i=this.items.length;this.items.push(item);
+    while(i>0){const p=Math.floor((i-1)/2);if(this.items[p][0]<=item[0])break;this.items[i]=this.items[p];i=p;}
+    this.items[i]=item;
+  }
+  pop(){
+    if(!this.items.length)return null;
+    const root=this.items[0],last=this.items.pop();
+    if(this.items.length){
+      let i=0;
+      while(true){let child=i*2+1;if(child>=this.items.length)break;
+        if(child+1<this.items.length&&this.items[child+1][0]<this.items[child][0])child++;
+        if(last[0]<=this.items[child][0])break;
+        this.items[i]=this.items[child];i=child;
+      }
+      this.items[i]=last;
+    }
+    return root;
+  }
+  get size(){return this.items.length;}
+}
 function dijkstra(graph,source){
   if(source<0||source>=graph.length)throw new RangeError("source outside graph");
   for(const edges of graph)for(const [v,w] of edges)if(v<0||v>=graph.length||w<0)throw new RangeError("invalid edge or negative weight");
-  const distance=Array(graph.length).fill(Infinity),heap=[[0,source]];distance[source]=0;
-  while(heap.length){
-    heap.sort((a,b)=>a[0]-b[0]);const [current,u]=heap.shift();
+  const distance=Array(graph.length).fill(Infinity),heap=new MinHeap();distance[source]=0;heap.push([0,source]);
+  while(heap.size){
+    const [current,u]=heap.pop();
     if(current!==distance[u])continue;
-    for(const [v,w] of graph[u])if(current+w<distance[v]){distance[v]=current+w;heap.push([distance[v],v]);}
+    for(const [v,w] of graph[u]){
+      const candidate=current+w;
+      if(candidate<distance[v]){distance[v]=candidate;heap.push([candidate,v]);}
+    }
   }
   return distance;
 }

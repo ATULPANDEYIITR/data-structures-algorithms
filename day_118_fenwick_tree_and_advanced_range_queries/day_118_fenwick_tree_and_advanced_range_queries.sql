@@ -3,6 +3,7 @@
  * The two-array formula supports range addition and range-sum queries.
  */
 BEGIN;
+CREATE TEMP TABLE fenwick_session_marker(id INTEGER) ON COMMIT DROP;
 CREATE OR REPLACE FUNCTION pg_temp.fenwick_add(tree BIGINT[],idx INTEGER,delta BIGINT,n INTEGER)
 RETURNS BIGINT[] LANGUAGE plpgsql AS $$
 DECLARE i INTEGER:=idx; result BIGINT[]:=tree;

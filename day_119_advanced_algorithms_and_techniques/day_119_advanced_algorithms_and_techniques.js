@@ -36,7 +36,7 @@ function approximateVertexCover(edges){
 }
 function randomizedQuickSort(values,seed=42){
   const a=[...values];let state=seed>>>0;
-  function randomInt(lo,hi){state=(1664525*state+1013904223)>>>0;return lo+(state%(hi-lo+1));}
+  function randomInt(lo,hi){state=(Math.imul(1664525,state)+1013904223)>>>0;return lo+(state%(hi-lo+1));}
   function sort(lo,hi){if(lo>=hi)return;const pivot=a[randomInt(lo,hi)];let i=lo,j=hi;
     while(i<=j){while(a[i]<pivot)i++;while(a[j]>pivot)j--;if(i<=j){[a[i],a[j]]=[a[j],a[i]];i++;j--;}}
     if(lo<j)sort(lo,j);if(i<hi)sort(i,hi);
